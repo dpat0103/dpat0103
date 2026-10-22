@@ -71,11 +71,11 @@ Backend monitoring system designed to detect failures across external API integr
 
 **Rutgers Course Availability Monitor**
 
-Built and operated a course monitoring system used by **550+ Rutgers students** for ~18 months, deployed on AWS EC2. Rebuilt from scratch as a live web app and Discord bot covering all three Rutgers campuses.
+Built and operated a course monitoring system used by **100+ Rutgers students** for ~18 months, deployed on GCP architecture. Rebuilt from scratch as a live web app and Discord bot covering all three Rutgers campuses.
 
 **Highlights**
 
-* Tracks **16,371 course sections** across New Brunswick, Newark, and Camden
+* Tracks **16,000+ course sections** across New Brunswick, Newark, and Camden
 * Detects openings via a set-difference poll against the university's own registration API, then delivers an alert with the WebReg registration link pre-filled
 * Reverse-engineered undocumented university API behavior, catching a real data bug in the process
 * Rebuilt around a serverless architecture: static catalogue + edge-cached API proxy, no server to maintain
@@ -89,7 +89,7 @@ Built because registering for a full Rutgers course shouldn't require refreshing
 
 **Stack**
 
-`Python` `AWS EC2` `JavaScript` `Vercel Edge Functions` `GitHub Actions` `discord.py`
+`Python` `GCP Compute Engine` `PostgreSQL` `JavaScript` `Vercel Edge Functions` `Docker` `discord.py`
 
 </td>
 </tr>
