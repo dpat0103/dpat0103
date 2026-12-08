@@ -1,115 +1,121 @@
 <div align="center">
-
+ 
 # Hi, I'm Dhruv 👋
-
-**Backend engineer** · APIs, integrations, data pipelines, cloud services
-
-Rutgers CS '25 · 2× Engineering & IT Internships at UPS · New Jersey
-
+ 
+Software · Identity & access · Data · IT systems
+ 
+Rutgers CS '25 · Two internships at UPS · New Jersey
+ 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/dpat0103)
 [![Email](https://img.shields.io/badge/dpatel8825@gmail.com-6366F1?style=flat-square&logo=gmail&logoColor=white)](mailto:dpatel8825@gmail.com)
-<!-- Add once you have one hosted:
-[![Resume](https://img.shields.io/badge/Resume-PDF-111827?style=flat-square&logo=readthedocs&logoColor=white)](LINK_TO_RESUME_PDF)
--->
-
+ 
 </div>
-
-I build backend systems that keep working when the services they depend on don't: API monitoring, identity provisioning, and data pipelines that check upstream data before trusting it. At UPS I worked on enterprise identity and integration systems. On my own time I build and run tools that real people use.
-
-> **Now:** shipping RU SnipeZ v3, which puts course monitoring for all three Rutgers campuses in one always-on service.
-
+ 
+I make technology work for the people who depend on it. At UPS that meant automating how employees get access to the systems they need. On my own it means running a tool Rutgers students have relied on since 2023, and setting up Microsoft 365, Intune and Active Directory environments from scratch.
+ 
 ---
-
+ 
 ## 💼 Experience
-
-**UPS** — Information Security Intern · Enterprise Technology Intern
-
-- Built a **SCIM provisioning pipeline with Microsoft Entra ID**, replacing hourly role syncs with near-real-time access provisioning
-- Designed hash-based change detection over BigQuery permissions data, cutting sync query time **1.8s → 0.6s** with an auditable history
-- Shipped a containerized **Flask REST API to GCP Cloud Run** through a Jenkins CI/CD pipeline
-- Built a scheduled Python service reconciling **~1,000 employee access records daily** across SailPoint IIQ and Dayforce, with tests for malformed data, auth failures and upstream API errors
-
+ 
+**UPS · Information Security Intern** · 2025
+ 
+- Built a SCIM pipeline into **Microsoft Entra ID** so employee access changes take effect in near real time instead of waiting on hourly batch syncs
+- Made permission syncs much faster by processing only the records that changed, while keeping an auditable history of every change
+- Led my team in an internal UPS hackathon, building heat maps and charts of UPS charitable giving: donations by region over time, where the money went, and impact like trees planted
+ 
+**UPS · Enterprise Technology Intern** · 2024
+ 
+- Built a Flask REST API that compares employee access in **SailPoint IIQ** against **Dayforce** and returns every user whose access needs updating or removing, ready for security teams to correct Dayforce records
+- Wrote unit tests for bad data, login failures and outages, then containerized the service and deployed it to **Google Cloud Run** through a Jenkins CI/CD pipeline
+- Led my team in an internal UPS hackathon, building an AI package forecasting model for last-mile delivery centers
+ 
 ---
-
+ 
 ## 🚀 Featured Projects
-
-### 🎓 RU SnipeZ — Rutgers open-seat alerts
-
-<img align="right" width="300" src="https://raw.githubusercontent.com/dpat0103/RUSnipeZ/main/docs/screenshots/sample_noti.png" alt="RU SnipeZ seat-open alert">
-
-Used by **100+ Rutgers students** over ~18 months. It watches **16,000+ sections** across New Brunswick, Newark and Camden and alerts students the moment a seat opens.
-
-- Polls the registration feed every 30s and finds openings as a **set difference**, so a student never gets a duplicate alert
-- Found that one of Rutgers' load-balanced backends serves stale data: it once **dropped 4,308 sections at once**. A change guard now holds suspicious snapshots until they're confirmed
-- Restart-safe: the open-seat set is stored in PostgreSQL. I handled uptime and user support for the original deployment myself
-
-`Python` `FastAPI` `PostgreSQL` `React` `TypeScript` `Docker` `discord.py`
-
-[![Live](https://img.shields.io/badge/Live-ru--snipez.vercel.app-22C55E?style=flat-square)](https://ru-snipez.vercel.app)
+ 
+### 🎓 RU SnipeZ · open-seat alerts for Rutgers students
+ 
+<img align="right" width="320" src="assets/rusnipez-preview.webp" alt="RU SnipeZ live feed and Discord alert">
+ 
+Popular classes fill in hours and most have no waitlist. RU SnipeZ watches every section on all three campuses and messages students on Discord the moment a seat opens. Students have used it since **December 2023**, through several versions.
+ 
+- **Free, public seat history that Rutgers doesn't offer.** Anyone can see how often a section opens, how long seats stay open, and the busiest days and hours to check
+- **Solved a bad-data problem at the source.** One of Rutgers' servers sometimes sends an outdated list that makes thousands of sections look closed at once. RU SnipeZ now holds suspicious changes until they're confirmed, so students don't get false alerts
+- **Alerts are never lost or sent twice**, even through a restart, and arrive about a second after a seat opens, with the registration link already filled in
+- **Runs on Google Cloud for free**, with nightly off-server backups and an automatic kill switch that shuts it down before it could ever cost money
+- Never asks for a login and never registers for anyone. Students stay in control of their own accounts
+ 
+`Python` `PostgreSQL` `React` `Discord bot` `GCP: Compute Engine · Cloud Storage · Pub/Sub`
+ 
+[![Live](https://img.shields.io/badge/Live-rusnipez.com-22C55E?style=flat-square)](https://rusnipez.com)
 [![Code](https://img.shields.io/badge/Code-RUSnipeZ-181717?style=flat-square&logo=github)](https://github.com/dpat0103/RUSnipeZ)
-[![CI](https://github.com/dpat0103/RUSnipeZ/actions/workflows/ci.yml/badge.svg)](https://github.com/dpat0103/RUSnipeZ/actions/workflows/ci.yml)
-
+ 
 <br clear="right">
-
-### 🔭 IntegrationOps — API reliability & incident monitoring
-
-<img align="right" width="300" src="https://raw.githubusercontent.com/dpat0103/IntegrationOps/main/docs/validation/dashboard-preview.png" alt="IntegrationOps dashboard">
-
-Monitors the external APIs an application depends on. It classifies **8 failure modes**, opens an incident after **3 consecutive failures** and resolves it after 2 healthy checks.
-
-- **Atomic claims and leases** let overlapping Celery workers coordinate and recover abandoned checks
-- A **notification outbox** keeps incident alerts from being lost when Slack is down
-- Cut latest-status lookups for 100 services from **100 SQL queries to 1** (median **36ms → 2.3ms**)
-
-`Python` `FastAPI` `Celery` `Redis` `PostgreSQL` `Prometheus` `Grafana` `Playwright`
-
-[![Live](https://img.shields.io/badge/Live-demo-22C55E?style=flat-square)](https://integrationops.onrender.com/)
-[![Code](https://img.shields.io/badge/Code-IntegrationOps-181717?style=flat-square&logo=github)](https://github.com/dpat0103/IntegrationOps)
-[![CI](https://github.com/dpat0103/IntegrationOps/actions/workflows/ci.yml/badge.svg)](https://github.com/dpat0103/IntegrationOps/actions/workflows/ci.yml)
-<sub>Free-tier host: first load can take ~40s to wake.</sub>
-
-<br clear="right">
-
-### 🗺️ CivicLens — compare any two New Jersey towns
-
-<img align="right" width="300" src="https://github.com/user-attachments/assets/15fab2eb-0b05-4437-ac82-b2da96de5a8b" alt="CivicLens town overview">
-
-Combines Census and Labor Department data for **all 564 NJ municipalities** (15 indicators, 2019–2023, ~40,000 observations) into one comparable dataset.
-
-- You can ask questions in plain English, but **every number comes from SQL**. Figures in AI-written text are checked against the source records before display
-- Hybrid **BM25 + dense vector retrieval** with reciprocal-rank fusion handles open-ended questions
-
-`Python` `FastAPI` `PostgreSQL` `SQLAlchemy` `Next.js` `TypeScript`
-
+ 
+### 🗺️ CivicLens · how is your New Jersey town changing?
+ 
+<img align="right" width="320" src="https://raw.githubusercontent.com/dpat0103/CivicLens/main/docs/town-report.jpg" alt="CivicLens town report for Montclair">
+ 
+Rent, income, property taxes, new housing and commute times for **all 564 NJ towns** in one place. That data normally sits scattered across Census, Labor Department and state reports. Residents can rank towns statewide or compare up to six side by side.
+ 
+- **An AI assistant that can't make up numbers.** Ask in plain English. Every figure comes straight from the database, AI only explains the "why", and any number it writes is checked against the source before you see it
+- **Caught and fixed bad data.** Found an old dataset mixing placeholder numbers with real figures, then rebuilt the pipeline to pull only from official sources and block any release that fails validation
+- **Handled messy government data.** NJ towns are filed under a Census category most tools miss, and towns that didn't report housing data were being shown as zero. Both now show correctly
+ 
+`Next.js` `FastAPI` `PostgreSQL` `Claude API` `Census & BLS data`
+ 
 [![Live](https://img.shields.io/badge/Live-civic--lens-22C55E?style=flat-square)](https://civic-lens-khaki.vercel.app/)
 [![Code](https://img.shields.io/badge/Code-CivicLens-181717?style=flat-square&logo=github)](https://github.com/dpat0103/CivicLens)
-[![CI](https://github.com/dpat0103/CivicLens/actions/workflows/ci.yml/badge.svg)](https://github.com/dpat0103/CivicLens/actions/workflows/ci.yml)
-
+ 
 <br clear="right">
-
-<details>
-<summary><b>More projects</b></summary>
-<br>
-
-<!-- TODO: this DealSense description must match whichever repo it links to.
-     The public DealSense repo is currently a FastAPI + ML-model version (Feb 2026). -->
-- **[DealSense](https://github.com/dpat0103/DealSense)**: used-car pricing intelligence. Estimates fair market value and scores each listing as a great deal, fair deal or overpriced, with comparable vehicles shown alongside. `Python` `FastAPI` `scikit-learn`
-- **[RxInteract](https://github.com/dpat0103/RxInteract)**: REST API for drug–drug interactions and FDA label data, built on the NIH RxNorm and OpenFDA APIs. `Python` `FastAPI` `PostgreSQL`
-
-</details>
-
+ 
+### 🔭 IntegrationOps · know when the services your app depends on break
+ 
+<img align="right" width="320" src="assets/integrationops-preview.webp" alt="IntegrationOps monitoring dashboard">
+ 
+A store's website can look fine while its payment provider is down. IntegrationOps checks each outside service on its own schedule, explains failures in plain language, and tracks every outage from start to recovery.
+ 
+- **Pinpoints what went wrong.** Tells apart 8 kinds of failure, like rejected logins, rate limits, timeouts and bad data. Three failed checks in a row open an incident and two healthy ones close it
+- **Tested by breaking it on purpose.** Killed a worker mid-check to prove the check is picked back up and recorded exactly once. Alerts also survive a Slack outage instead of disappearing
+- **Safe to expose publicly.** Refuses to probe private network addresses, encrypts stored credentials, and gives each demo visitor an isolated session
+- **Try it in a minute:** the live demo lets you cause an outage and watch the incident open and resolve, no setup needed
+ 
+`FastAPI` `Celery` `Redis` `PostgreSQL` `Prometheus` `Grafana`
+ 
+[![Live](https://img.shields.io/badge/Live-demo-22C55E?style=flat-square)](https://integrationops.onrender.com/)
+[![Code](https://img.shields.io/badge/Code-IntegrationOps-181717?style=flat-square&logo=github)](https://github.com/dpat0103/IntegrationOps)
+<sub>Free hosting: the first load can take ~40s to wake up.</sub>
+ 
+<br clear="right">
+ 
 ---
-
+ 
+## 🖥️ IT & Identity Labs
+ 
+| [Microsoft 365 & Intune Admin Lab](https://github.com/dpat0103/Microsoft365-Intune-Administration-Lab) | [Active Directory Home Lab](https://github.com/dpat0103/ActiveDirectoryHomeLab) |
+|---|---|
+| Set up a small-business Microsoft 365 tenant and enrolled a Windows 11 laptop into Intune | Built a Windows Server 2022 domain with DNS, DHCP and department OUs |
+| Pushed settings and security policies, then fixed a device that fell out of compliance | Locked down standard users with Group Policy on a domain-joined Windows 10 PC |
+| Blocked unmanaged devices from Microsoft 365 with MFA and Conditional Access | Bulk-created users from a CSV with a PowerShell script |
+| Handled help desk tasks: password resets, MFA resets, shared mailboxes, onboarding and offboarding | Ran help desk tickets end to end in osTicket |
+ 
+---
+ 
 ## 🛠️ Toolkit
-
-<p>
-  <img src="https://skillicons.dev/icons?i=python,ts,js,postgres,fastapi,flask,redis,docker,gcp,jenkins,githubactions,prometheus,grafana,nextjs,react,linux&perline=16" alt="Python, TypeScript, JavaScript, PostgreSQL, FastAPI, Flask, Redis, Docker, GCP, Jenkins, GitHub Actions, Prometheus, Grafana, Next.js, React, Linux">
-</p>
-
-**Also:** BigQuery · Cloud Run · Celery · SQLAlchemy · Alembic · PyTest · Playwright · Microsoft Entra ID · SCIM · SailPoint IIQ
-
+ 
+| | |
+|---|---|
+| **Languages** | Python · SQL · TypeScript · JavaScript |
+| **Backend & Data** | FastAPI · Flask · REST APIs · PostgreSQL · SQLAlchemy · BigQuery · Celery · Redis |
+| **Web** | React · Next.js |
+| **Cloud & DevOps** | Google Cloud (Cloud Run, Compute Engine, Cloud Storage, Pub/Sub, BigQuery) · AWS EC2 · Docker · GitHub Actions · Jenkins · Vercel · Render |
+| **Identity & Access** | Microsoft Entra ID · SCIM · SailPoint IIQ · RBAC · OAuth2 · MFA · Conditional Access |
+| **IT & Systems** | Active Directory · Group Policy · PowerShell · Windows Server · Intune · Microsoft 365 · Exchange Online · DNS/DHCP · ServiceNow · osTicket |
+| **Testing & AI** | pytest · Playwright · Claude API · RAG |
+ 
 ---
-
+ 
 <div align="center">
-<sub>Open to backend, platform, and data engineering roles. Happy to talk APIs, infrastructure, or cars.</sub>
+<sub>Open to roles in software engineering, IT and systems, identity and access, solutions engineering, and data.</sub>
 </div>
+ 
